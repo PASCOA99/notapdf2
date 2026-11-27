@@ -41,7 +41,7 @@ async function choosePdfWithSourceHandle(event){
  }
 }
 
-const state = { pdf:null, bytes:null, fileName:'', page:1, zoom:.9, zoomFit:false, notes:[], marks:[], textBoxes:[], history:[], historyIndex:-1, editingId:null, pendingPoint:null, placing:false, openedPopup:null, pinned:false, renderJob:null, textLayerTask:null, selectionMode:true, locked:false, originals:0, oldWidgets:0, markColors:{primary:'#baf6ff',secondary:'#ffeaa7',underline:'#ff0000'}, markOpacity:.42, solidShortcuts:false, quickToolbarEnabled:false };
+const state = { pdf:null, bytes:null, fileName:'', page:1, zoom:1.05, zoomFit:false, notes:[], marks:[], textBoxes:[], history:[], historyIndex:-1, editingId:null, pendingPoint:null, placing:false, openedPopup:null, pinned:false, renderJob:null, textLayerTask:null, selectionMode:true, locked:false, originals:0, oldWidgets:0, markColors:{primary:'#baf6ff',secondary:'#ffeaa7',underline:'#ff0000'}, markOpacity:.42, solidShortcuts:false, quickToolbarEnabled:false };
 // Fixed swatches belong only to the floating quick palette; menu color defaults stay untouched.
 const QUICK_MARK_COLORS = Object.freeze({orange:'#ffd2ad',brightYellow:'#fff700',purple:'#e6b8ff',green:'#aeffa3',red:'#ffbdbd'});
 const el = {canvas:$('pdf-canvas'),pageContainer:$('page-container'),notesLayer:$('notes-layer'), existingLayer:$('existing-layer'),textLayer:$('text-layer'),marksLayer:$('burned-marks-layer'),selectionLayer:$('pdf-selection-layer'),stage:$('pdf-stage'),scroll:$('viewport-scroll'),editor:$('rich-editor')};
@@ -132,7 +132,7 @@ async function openPdf(file, sourceHandle=null){
    const task=pjs.getDocument({data:bytes.slice(),useSystemFonts:true});
    const doc=await task.promise;
    if(state.pdf){try{await state.pdf.destroy()}catch{}}
-   state.pdf=doc;state.bytes=bytes;state.fileName=file.name||'documento.pdf';state.page=1;state.zoom=.9;state.zoomFit=false;state.marks=[];state.textBoxes=[];directText.close();pdfGlyphCache.clear();state.notes=await readProject(bytes,doc.numPages);state.history=[];state.historyIndex=-1;pushHistory();
+   state.pdf=doc;state.bytes=bytes;state.fileName=file.name||'documento.pdf';state.page=1;state.zoom=1.05;state.zoomFit=false;state.marks=[];state.textBoxes=[];directText.close();pdfGlyphCache.clear();state.notes=await readProject(bytes,doc.numPages);state.history=[];state.historyIndex=-1;pushHistory();
    rememberPdfSource(sourceHandle,file);
    state.openedPopup=null;state.originals=0;stopPlacement();
    $('file-name').textContent=state.fileName;$('file-size').textContent=(bytes.length/1048576).toFixed(1)+' MB';$('doc-detail').textContent=doc.numPages+' páginas · '+state.notes.length+' notas deste editor';
